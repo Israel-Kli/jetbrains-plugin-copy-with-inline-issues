@@ -6,6 +6,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.2.12] - 2026-12-06
+
 ### Fixed
 
 - Wrong file path in the header for files next to the project. "Copy file with inline issues" writes the file's project-relative path on the first line. A file outside the project, in a directory whose name starts with the project directory's name, was treated as if it were inside: with a project in `app`, a file in `app-backup/notes.txt` got the header `-backup/notes.txt`. Such files now keep their full path. Headers for files inside the project are unchanged.
@@ -258,7 +260,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - IntelliJ IDEA 2024.2+ (Build 242+)
 - Compatible with all IntelliJ-based IDEs
 
-[Unreleased]: https://github.com/Israel-Kli/jetbrains-plugin-copy-with-inline-issues/compare/v1.2.11...HEAD
+[Unreleased]: https://github.com/Israel-Kli/jetbrains-plugin-copy-with-inline-issues/compare/v1.2.12...HEAD
+[1.2.12]: https://github.com/Israel-Kli/jetbrains-plugin-copy-with-inline-issues/compare/v1.2.11...v1.2.12
 [1.2.11]: https://github.com/Israel-Kli/jetbrains-plugin-copy-with-inline-issues/compare/v1.2.10...v1.2.11
 [1.2.10]: https://github.com/Israel-Kli/jetbrains-plugin-copy-with-inline-issues/compare/v1.2.9...v1.2.10
 [1.2.9]: https://github.com/Israel-Kli/jetbrains-plugin-copy-with-inline-issues/compare/v1.2.8...v1.2.9
