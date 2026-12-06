@@ -360,9 +360,11 @@ abstract class BaseFileAction : AnAction() {
 
         var issueCount = 0
         val content = buildString {
-            val projectBasePath = project.basePath
-            val relativePath = if (projectBasePath != null && virtualFile.path.startsWith(projectBasePath)) {
-                virtualFile.path.substring(projectBasePath.length).removePrefix("/")
+            // The separator is part of the match: a bare prefix test also
+            // matches a sibling directory such as "<project>-backup".
+            val projectPrefix = project.basePath?.let { it.trimEnd('/') + "/" }
+            val relativePath = if (projectPrefix != null && virtualFile.path.startsWith(projectPrefix)) {
+                virtualFile.path.substring(projectPrefix.length)
             } else {
                 virtualFile.path
             }

@@ -6,6 +6,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- Wrong file path in the header for files next to the project. "Copy file with inline issues" writes the file's project-relative path on the first line. A file outside the project, in a directory whose name starts with the project directory's name, was treated as if it were inside: with a project in `app`, a file in `app-backup/notes.txt` got the header `-backup/notes.txt`. Such files now keep their full path. Headers for files inside the project are unchanged.
+
 ## [1.2.11] - 2026-11-26
 
 ### Fixed
