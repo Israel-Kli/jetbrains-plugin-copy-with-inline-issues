@@ -422,12 +422,10 @@ abstract class BaseFileAction : AnAction() {
         val title = "Copied with inline issues"
         val content = "$lineCount lines copied" + if (issueCount > 0) ", $issueCount issues inlined" else ", no issues found"
 
-        val notificationType = if (issueCount > 0) NotificationType.INFORMATION else NotificationType.WARNING
-
         try {
             val notificationGroup: NotificationGroup =
                 NotificationGroupManager.getInstance().getNotificationGroup("Copy with inline issues")
-            val notification = notificationGroup.createNotification(title, content, notificationType)
+            val notification = notificationGroup.createNotification(title, content, NotificationType.INFORMATION)
             if (project != null) {
                 notification.notify(project)
             }
