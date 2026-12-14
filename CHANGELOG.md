@@ -6,6 +6,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- A clean copy was reported as a warning. When the copied code had no issues, the "Copied with inline issues" notification appeared with the yellow warning style, as if something had gone wrong. A copy with no issues is a successful copy, so it now uses the same information style as any other copy.
+
 ## [1.2.12] - 2026-12-06
 
 ### Fixed
