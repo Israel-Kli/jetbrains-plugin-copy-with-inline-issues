@@ -4,6 +4,7 @@ import com.intellij.codeInsight.daemon.impl.HighlightInfo
 import com.intellij.codeInspection.InspectionManager
 import com.intellij.codeInspection.LocalInspectionTool
 import com.intellij.codeInspection.ProblemDescriptor
+import com.intellij.codeInspection.ProblemDescriptorUtil
 import com.intellij.lang.annotation.HighlightSeverity
 import com.intellij.openapi.application.ApplicationManager
 import com.intellij.openapi.editor.Document
@@ -168,7 +169,9 @@ class ProblemDetectionService {
                                 if (overlapsRange(elementStart, elementEnd, startOffset, endOffset)) {
                                     problems.add(IssueInfo(
                                         severity = "INSPECTION",
-                                        message = descriptor.descriptionTemplate,
+                                        // The template still holds placeholders such as #ref, which the
+                                        // IDE fills in from the element when it displays the problem.
+                                        message = ProblemDescriptorUtil.renderDescriptionMessage(descriptor, element),
                                         startOffset = elementStart,
                                         endOffset = elementEnd
                                     ))

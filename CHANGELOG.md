@@ -6,6 +6,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- Some inspection messages were copied with an unfilled placeholder. When the IDE had not yet highlighted the copied code, the plugin ran inspections itself, and their messages reached the clipboard as raw templates such as `Suspicious text #ref`, where the IDE would show `Suspicious text hello`. The placeholder is now replaced with the code the problem refers to, as in the editor.
+
 ## [1.2.13] - 2026-12-14
 
 ### Fixed
