@@ -6,6 +6,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.2.14] - 2026-12-21
+
 ### Fixed
 
 - Some inspection messages were copied with an unfilled placeholder. When the IDE had not yet highlighted the copied code, the plugin ran inspections itself, and their messages reached the clipboard as raw templates such as `Suspicious text #ref`, where the IDE would show `Suspicious text hello`. The placeholder is now replaced with the code the problem refers to, as in the editor.
@@ -270,7 +272,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - IntelliJ IDEA 2024.2+ (Build 242+)
 - Compatible with all IntelliJ-based IDEs
 
-[Unreleased]: https://github.com/Israel-Kli/jetbrains-plugin-copy-with-inline-issues/compare/v1.2.13...HEAD
+[Unreleased]: https://github.com/Israel-Kli/jetbrains-plugin-copy-with-inline-issues/compare/v1.2.14...HEAD
+[1.2.14]: https://github.com/Israel-Kli/jetbrains-plugin-copy-with-inline-issues/compare/v1.2.13...v1.2.14
 [1.2.13]: https://github.com/Israel-Kli/jetbrains-plugin-copy-with-inline-issues/compare/v1.2.12...v1.2.13
 [1.2.12]: https://github.com/Israel-Kli/jetbrains-plugin-copy-with-inline-issues/compare/v1.2.11...v1.2.12
 [1.2.11]: https://github.com/Israel-Kli/jetbrains-plugin-copy-with-inline-issues/compare/v1.2.10...v1.2.11
