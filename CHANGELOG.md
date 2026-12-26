@@ -6,6 +6,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- Issues could land on the wrong line right after an edit. If you added or removed lines and copied before the IDE had analyzed the file again, issues below the edit were placed by their old position in the text, so their comments appeared under other lines and a copied selection could miss them. Issues now stay with the code they belong to.
+
 ## [1.2.14] - 2026-12-21
 
 ### Fixed

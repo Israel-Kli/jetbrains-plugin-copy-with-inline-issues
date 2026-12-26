@@ -80,8 +80,10 @@ class ProblemDetectionService {
                     allIssues.add(IssueInfo(
                         severity = severity,
                         message = highlight.description,
-                        startOffset = highlight.startOffset,
-                        endOffset = highlight.endOffset
+                        // The startOffset and endOffset fields keep the position the highlight
+                        // was created at. These follow the code when it moves.
+                        startOffset = highlight.actualStartOffset,
+                        endOffset = highlight.actualEndOffset
                     ))
                 }
             }
